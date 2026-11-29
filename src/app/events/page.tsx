@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BellRing, CalendarDays, Clock, MapPin, Sparkles, Backpack, Heart } from "lucide-react";
+import { ArrowRight, BellRing, CalendarDays, Clock, MapPin, Sparkles, Backpack, Heart, Ticket } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { contact, events, eventDateParts, eventsLive, eventTimeLabel, launchDates, siteUrl, whatsappLink, type EventItem } from "@/lib/content";
+import { contact, events, eventDateParts, eventsLive, eventTimeLabel, formatPrice, launchDates, passFor, siteUrl, whatsappLink, type EventItem } from "@/lib/content";
 
 export const metadata: Metadata = eventsLive ? {
-  title:       "Pre-launch Events — Painting, Games, Comedy, Jamming & Yoga",
-  description: "Project Soulfulness pre-launch weekend, 21–22 November 2026: painting, fun games, an inspirational talk, stand-up comedy, Frenchie time, a jamming session and morning yoga.",
+  title:       "Grand Launch Events — 5 December 2026",
+  description: "Project Soulfulness Grand Launch, Saturday 5 December 2026 from 5:30 PM in Madhapur, Hyderabad: time with our Frenchies, talk to strangers, fun games, snacks, a laughter session and group singing — plus yoga with a healthy breakfast on Sunday 6 December.",
   alternates:  { canonical: "/events" },
   openGraph: {
-    title:       "Project Soulfulness Pre-launch Events · 21–22 Nov",
-    description: "Painting, fun games, an inspirational talk, stand-up comedy, Frenchie time, jamming and morning yoga.",
+    title:       "Project Soulfulness Grand Launch · 5 Dec",
+    description: "Frenchies, talk to strangers, fun games, snacks, laughter and group singing — plus Sunday yoga with a healthy breakfast.",
     type:        "website",
     url:         "/events",
   },
@@ -69,13 +69,7 @@ function ComingSoon() {
             return (
               <li key={l.label} className="inline-flex items-center gap-3 rounded-2xl border border-black/5 bg-paper px-4 py-2.5 shadow-md">
                 <CalendarDays size={18} className={i ? "text-magenta" : "text-forest"} />
-                <span className="text-sm"><span className="font-semibold text-ink">{l.label}</span> <span className="text-muted">· {Number(d.date)} {MONTH_NAMES[Number(l.date.slice(5, 7)) - 1]} {d.year}</span>
-                  {l.venue && (
-                    <> <span className="text-muted">·</span>{" "}
-                      <a href={l.venue.mapsUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-forest underline-offset-2 hover:underline">{l.venue.name}</a>
-                    </>
-                  )}
-                </span>
+                <span className="text-sm"><span className="font-semibold text-ink">{l.label}</span> <span className="text-muted">· {Number(d.date)} {MONTH_NAMES[Number(l.date.slice(5, 7)) - 1]} {d.year}</span></span>
               </li>
             );
           })}
@@ -109,7 +103,10 @@ const IST = "+05:30";
 function EventCard({ ev, first }: { ev: EventItem; first: boolean }) {
   const d = eventDateParts(ev.date);
   const fullDate = `${d.day.charAt(0)}${d.day.slice(1).toLowerCase()}, ${Number(d.date)} ${MONTH_NAMES[Number(ev.date.slice(5, 7)) - 1]} ${d.year}`;
-  const reserve = whatsappLink(`Hi Project Soulfulness! I'd like to reserve a spot for ${ev.title} on ${fullDate}.`);
+  const pass = passFor(ev.date);
+  const reserve = whatsappLink(pass
+    ? `Hi Project Soulfulness! I'd like to book the ${pass.name} package (${formatPrice(pass.price)}) on ${fullDate}.`
+    : `Hi Project Soulfulness! I'd like to reserve a spot for ${ev.title} on ${fullDate}.`);
 
   return (
     <article id={ev.slug} className="scroll-mt-32 grid overflow-hidden rounded-3xl border border-black/5 bg-paper shadow-lg target:ring-4 target:ring-forest/40 lg:grid-cols-[0.9fr_1.1fr]">
@@ -120,6 +117,11 @@ function EventCard({ ev, first }: { ev: EventItem; first: boolean }) {
           <span className="text-3xl font-bold text-ink">{d.date}</span>
           <span className="text-xs font-semibold tracking-wider text-magenta">{d.month}</span>
         </time>
+        {pass && (
+          <span className="absolute right-5 top-5 rounded-full bg-forest px-4 py-1.5 text-sm font-bold text-white shadow-lg">
+            {formatPrice(pass.price)}/-
+          </span>
+        )}
       </div>
 
       <div className="p-7 lg:p-10">
@@ -136,6 +138,12 @@ function EventCard({ ev, first }: { ev: EventItem; first: boolean }) {
               ? <a href={ev.venue.mapsUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-forest underline-offset-2 hover:underline">{ev.venue.name}</a>
               : contact.address}
           </li>
+          {pass && (
+            <li className="flex items-center gap-2">
+              <Ticket size={16} className="flex-shrink-0 text-forest" />
+              <span><span className="font-semibold text-ink">{formatPrice(pass.price)}/-</span> · {pass.includes}</span>
+            </li>
+          )}
         </ul>
 
         <p className="mt-5 leading-relaxed text-muted">{ev.about}</p>
@@ -147,12 +155,14 @@ function EventCard({ ev, first }: { ev: EventItem; first: boolean }) {
               {ev.highlights.map((h) => <li key={h} className="relative pl-4"><span className="absolute left-0 top-[0.6em] h-1.5 w-1.5 rounded-full bg-forest" aria-hidden="true" />{h}</li>)}
             </ul>
           </div>
-          <div>
-            <h4 className="flex items-center gap-2 text-sm font-semibold text-ink"><Backpack size={16} className="text-magenta" /> What to bring</h4>
-            <ul className="mt-2 space-y-1.5 text-sm text-muted">
-              {ev.bring.map((b) => <li key={b} className="relative pl-4"><span className="absolute left-0 top-[0.6em] h-1.5 w-1.5 rounded-full bg-forest" aria-hidden="true" />{b}</li>)}
-            </ul>
-          </div>
+          {ev.bring && (
+            <div>
+              <h4 className="flex items-center gap-2 text-sm font-semibold text-ink"><Backpack size={16} className="text-magenta" /> What to bring</h4>
+              <ul className="mt-2 space-y-1.5 text-sm text-muted">
+                {ev.bring.map((b) => <li key={b} className="relative pl-4"><span className="absolute left-0 top-[0.6em] h-1.5 w-1.5 rounded-full bg-forest" aria-hidden="true" />{b}</li>)}
+              </ul>
+            </div>
+          )}
         </div>
 
         <p className="mt-6 flex items-start gap-2 rounded-2xl bg-forest-soft px-4 py-3 text-sm text-ink/80">
@@ -162,7 +172,7 @@ function EventCard({ ev, first }: { ev: EventItem; first: boolean }) {
 
         <div className="mt-7 flex flex-wrap gap-3">
           <a href={reserve} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:brightness-95">
-            Reserve a spot <ArrowRight size={16} />
+            {pass ? "Book the package" : "Reserve a spot"} <ArrowRight size={16} />
           </a>
           <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border-2 border-forest px-6 py-2.5 text-sm font-semibold text-forest transition hover:bg-forest hover:text-white">
             Ask a question
@@ -209,9 +219,12 @@ export default function EventsPage() {
       image:                 `${siteUrl}${ev.image}`,
       url:                   `${siteUrl}/events#${ev.slug}`,
       location:              ev.venue
-        ? { "@type": "Place", name: ev.venue.name, address: { "@type": "PostalAddress", addressLocality: "Mysuru", addressRegion: "Karnataka", addressCountry: "IN" } }
+        ? { "@type": "Place", name: ev.venue.name, hasMap: ev.venue.mapsUrl }
         : { "@type": "Place", name: "Project Soulfulness", address: contact.address },
       organizer:             { "@type": "Organization", name: "Project Soulfulness", url: siteUrl },
+      ...(passFor(ev.date) && {
+        offers: { "@type": "Offer", price: passFor(ev.date)!.price, priceCurrency: "INR", availability: "https://schema.org/InStock", url: `${siteUrl}/events#${ev.slug}` },
+      }),
     })),
   };
 
@@ -225,8 +238,9 @@ export default function EventsPage() {
             <span className="eyebrow">Upcoming Events</span>
             <h1 className="mt-3 font-serif font-semibold text-4xl lg:text-6xl text-ink">Join, learn, connect</h1>
             <p className="mt-5 text-base lg:text-lg leading-relaxed text-muted">
-              Our pre-launch weekend on 21–22 November is packed with painting, games, laughter, music and
-              yoga. Everyone is welcome — come solo, bring a friend, and leave with a few more.
+              Our Grand Launch on Saturday 5 December runs from 5:30 PM with Frenchies, games, laughter, snacks
+              and group singing — then yoga with a healthy breakfast on Sunday morning. Everyone is welcome — come
+              solo, bring a friend, and leave with a few more.
             </p>
           </header>
 

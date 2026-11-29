@@ -80,29 +80,29 @@ export const audiencePoints = [
   "Loneliness and companionship struggles",
 ];
 
-/* Where the pre-launch weekend happens (21–22 Nov). */
-const prelaunchVenue = { name: "White Teak Coffee Roasters, Mysuru", mapsUrl: "https://maps.app.goo.gl/sMiPguLHTQFoZUzA6" };
+/* Where the Grand Launch happens. `embedUrl` feeds the map preview in the Save the Date section. */
+export const launchVenue = {
+  name:     "White Teak Coffee Roasters, Mysuru",
+  mapsUrl:  "https://maps.app.goo.gl/sMiPguLHTQFoZUzA6",
+  embedUrl: "https://www.google.com/maps?q=White+Teak+Coffee+Roasters,+Mysuru&ll=12.3282387,76.6285332&z=16&output=embed",
+};
 
-/* Launch milestones, shown in the "Save the Dates" section on the home page and on /events. */
-export const launchDates: { label: string; date: string; note: string; venue?: { name: string; mapsUrl: string; embedUrl: string } }[] = [
+/* Launch milestone, shown in the "Save the Date" section on the home page and on /events. */
+export const launchDates: { label: string; date: string; note: string; venue?: typeof launchVenue }[] = [
   {
-    label: "Pre-launch", date: "2026-11-21",
-    note: "A first look at Project Soulfulness — come early, meet the team and the pups.",
-    venue: {
-      ...prelaunchVenue,
-      embedUrl: "https://maps.google.com/maps?q=White+Teak+Coffee+Roasters,+Mysuru&ll=12.3282387,76.6285332&z=16&output=embed",
-    },
+    label: "Grand Launch", date: "2026-12-05", venue: launchVenue,
+    note: "An evening of Frenchies, games, laughter and music from 5:30 PM — then yoga with a healthy breakfast on Sunday morning.",
   },
-  { label: "Grand Launch", date: "2026-12-05", note: "Doors fully open: music, coffee, comedy and good people all day." },
 ];
 
 /* While this is false the home page and /events show a "Coming soon" preview of the kinds of
    events planned (no dates, times or booking). True shows the real calendar below. */
 export const eventsLive = true;
 
-/* The event calendar. Keep it in date order: the home page shows the first four, /events shows them all.
+/* The event calendar. Keep it in date and time order: the home page shows the first four, /events shows them all.
    `start`/`end` are optional 24h "HH:MM" times; without them the card shows `timeNote`
-   (or "Timing to be announced"). `venue` is optional; without it the café address is shown. */
+   (or "Timing to be announced"). `venue` is optional; without it the café address is shown.
+   `bring` is optional; leave it out when there's nothing to bring. */
 export type EventItem = {
   slug:       string;
   date:       string; // ISO yyyy-mm-dd
@@ -116,75 +116,87 @@ export type EventItem = {
   image:      string;
   about:      string;
   highlights: string[];
-  bring:      string[];
+  bring?:     string[];
   goodFor:    string;
 };
 
+/* Grand Launch programme — Saturday 5 December, plus Sunday-morning yoga on 6 December. */
 export const events: EventItem[] = [
   {
-    slug: "prelaunch-painting", date: "2026-11-21", venue: prelaunchVenue,
-    title: "Painting Session", tagline: "Brush off the stress.", category: "Art",
-    image: "/images/gallery-painting.jpeg",
-    about: "Kick off our pre-launch with a relaxed painting session. No skills needed — just pick up a brush, play with colour and see what comes out. All materials are provided.",
-    highlights: ["All paints, brushes and canvases provided", "Gentle guidance for first-timers", "Take your artwork home"],
-    bring: ["Clothes you don't mind getting a little colourful"],
-    goodFor: "Anyone who wants to slow down and create something",
+    slug: "time-with-frenchie", date: "2026-12-05", start: "17:30", end: "18:00", venue: launchVenue,
+    title: "Time with Frenchie", tagline: "Snuggles, sips and smiles.", category: "Companionship",
+    image: "/images/exp-bulldog.jpg",
+    about: "Kick off the Grand Launch with our French bulldogs. Say hello, settle in with a coffee and let the pups do what they do best.",
+    highlights: ["Enjoy the company of our furry friends", "Feel the joy & reduce stress", "Make new memories"],
+    goodFor: "Animal lovers, and anyone who could use some unconditional affection",
   },
   {
-    slug: "prelaunch-fun-games", date: "2026-11-21", venue: prelaunchVenue,
+    slug: "talk-to-strangers", date: "2026-12-05", start: "18:00", end: "18:30", venue: launchVenue,
+    title: "Talk to Strangers", tagline: "Real people, real conversations.", category: "Connection",
+    image: "/images/event-circle.jpg",
+    about: "A gentle, guided way to meet new people. Step out of your comfort zone, swap stories and leave with a few new friends.",
+    highlights: ["Step out of your comfort zone and open up", "Build new connections", "Share ideas & stories"],
+    goodFor: "Anyone new to the city or wanting deeper conversation",
+  },
+  {
+    slug: "fun-games", date: "2026-12-05", start: "18:30", end: "19:15", venue: launchVenue,
     title: "Fun Games", tagline: "Games & giggles.", category: "Games",
     image: "/images/gallery-games.jpeg",
     about: "Easy, laugh-out-loud group games designed to break the ice. Come solo or bring your friends — you'll be on a team with new people in no time.",
-    highlights: ["Ice-breakers and team games", "Small prizes for the winners", "Perfect for meeting new people"],
+    highlights: ["Solve, play and enjoy", "Test your fun side", "Win together"],
     bring: ["Your competitive side"],
     goodFor: "Anyone who wants to make new friends quickly",
   },
   {
-    slug: "prelaunch-inspirational-talk", date: "2026-11-21", venue: prelaunchVenue,
-    title: "Inspirational Talk", tagline: "Perspective from people who've been there.", category: "Talk",
-    image: "/images/exp-talks.jpg",
-    about: "An honest, uplifting talk on stress, setbacks and building a more balanced life — followed by an open Q&A and time to mingle.",
-    highlights: ["Talk from a guest speaker", "Open audience Q&A", "Time to connect afterwards"],
-    bring: ["Your questions"],
-    goodFor: "Young professionals and students navigating pressure",
+    slug: "snacks-time", date: "2026-12-05", start: "19:15", end: "19:45", venue: launchVenue,
+    title: "Snacks Time", tagline: "Share and munch together.", category: "Food",
+    image: "/images/exp-meals.jpg",
+    about: "Take a breather with healthy snacks from our curated menu and keep the conversations going.",
+    highlights: ["Enjoy healthy snacks", "Fuel your body & mind", "Share and munch together"],
+    goodFor: "Everyone — come hungry",
   },
   {
-    slug: "prelaunch-standup-comedy", date: "2026-11-21", venue: prelaunchVenue,
-    title: "Stand-up Comedy", tagline: "Laughter for a lighter you.", category: "Comedy",
+    slug: "laughter-session", date: "2026-12-05", start: "19:15", end: "19:45", venue: launchVenue,
+    title: "Laughter Session", tagline: "Laughter for a lighter you.", category: "Wellness",
     image: "/images/event-comedy.jpg",
-    about: "Clean, relatable stand-up about city life, work and relationships — the kind of set where strangers end up laughing together like old friends.",
-    highlights: ["Sets from local comedians", "Warm, intimate setting", "Coffee and bites all evening"],
-    bring: ["A friend — or come solo and make one"],
+    about: "A playful session built around one simple idea: laughing together makes everything lighter.",
+    highlights: ["Laugh your heart out", "Reduce stress", "Feel happier"],
     goodFor: "Anyone who needs a good laugh",
   },
   {
-    slug: "prelaunch-frenchie-time", date: "2026-11-21", venue: prelaunchVenue,
-    title: "Frenchie Time", tagline: "Snuggles, sips and smiles.", category: "Companionship",
-    image: "/images/exp-bulldog.jpg",
-    about: "Meet our French bulldogs! Spend time with the pups, grab a coffee and learn about responsible pet companionship from our team.",
-    highlights: ["Time with our friendly French bulldogs", "Photos with the pups", "A short chat on responsible adoption"],
-    bring: ["Nothing but yourself (and maybe a camera)"],
-    goodFor: "Animal lovers, and anyone who could use some unconditional affection",
-  },
-  {
-    slug: "prelaunch-jamming-session", date: "2026-11-21", venue: prelaunchVenue,
-    title: "Jamming Session", tagline: "Bring a song, find your people.", category: "Music",
+    slug: "group-singing", date: "2026-12-05", start: "19:45", end: "20:30", venue: launchVenue,
+    title: "Group Singing", tagline: "Sing together, stronger together.", category: "Music",
     image: "/images/gallery-music.jpeg",
-    about: "Close the day with an open jam. Bring a song, pick up a guitar, or just sing along — every voice is welcome.",
-    highlights: ["Open jam, all levels welcome", "Guitar and percussion available", "Sing-alongs to end the night"],
+    about: "Close the evening with a big sing-along. No experience needed — every voice is welcome.",
+    highlights: ["Sing together, stronger together", "Share your voice", "Feel the rhythm"],
     bring: ["Your instrument, if you play one"],
     goodFor: "Music lovers, singers and shower singers alike",
   },
   {
-    slug: "prelaunch-morning-yoga", date: "2026-11-22", timeNote: "Morning", venue: prelaunchVenue,
-    title: "Morning Yoga", tagline: "Breathe in, slow down.", category: "Wellness",
+    slug: "yoga-with-healthy-breakfast", date: "2026-12-06", start: "07:00", end: "09:00", venue: launchVenue,
+    title: "Yoga with Healthy Breakfast", tagline: "Stretch, breathe and fuel yourself.", category: "Wellness",
     image: "/images/event-yoga.jpg",
-    about: "Start your Sunday with a calm, guided yoga session suited to all levels — gentle stretches, breathing and a few quiet minutes to reset.",
-    highlights: ["Guided session for all levels", "Breathing and relaxation practice", "Coffee and a healthy bite after"],
+    about: "Start your Sunday with a calm, guided yoga session suited to all levels, followed by a healthy breakfast together.",
+    highlights: ["Guided yoga for all levels", "Breathing and relaxation practice", "Healthy breakfast after the session"],
     bring: ["A yoga mat (or let us know and we'll arrange one)", "Comfortable clothes and a water bottle"],
     goodFor: "Anyone wanting a peaceful, energising start to the day",
   },
 ];
+
+/* Ticket packages, one per day: a pass covers every event on its date. Prices in rupees.
+   Shown on each event card on /events only — not on the home page. */
+export const eventPasses: { date: string; name: string; price: number; includes: string }[] = [
+  { date: "2026-12-05", name: "Grand Launch Evening", price: 999, includes: "All six Saturday events in one package" },
+  { date: "2026-12-06", name: "Sunday Yoga & Breakfast", price: 699, includes: "Yoga session and healthy breakfast included" },
+];
+
+export function passFor(date: string) {
+  return eventPasses.find((p) => p.date === date);
+}
+
+export function formatPrice(rupees: number) {
+  return `₹${rupees.toLocaleString("en-IN")}`;
+}
 
 /* "7:00 PM – 9:00 PM", or the event's time note when no exact times are set. */
 export function eventTimeLabel(ev: EventItem) {

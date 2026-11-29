@@ -36,14 +36,14 @@ The official website of Project Soulfulness — a garden café and social-wellne
 
 Project Soulfulness is a non-clinical social-wellness space — part coffee shop, part community sanctuary — where young people can unwind, connect and find balance. This repository contains its marketing website: a fast, mostly static Next.js site that introduces the space, its experiences and events, promotes the launch, and publishes a blog.
 
-**Launch dates:** Pre-launch on **21 November 2026** (with a pre-launch weekend of events on 21–22 Nov at White Teak Coffee Roasters, Mysuru) and Grand Launch on **5 December 2026**.
+**Grand Launch:** Saturday **5 December 2026** from 5:30 PM, with yoga and a healthy breakfast on Sunday 6 December.
 
 **Experiences featured:** café & coffee raving · French bulldog companionship · travel cluster · jamming sessions · stand-up comedy · curated healthy menu · inspirational talks · weekend workshops.
 
 ## Features
 
 - **Animated hero** — a swipeable photo stack and an orbit of experience photos circling the logo.
-- **Save the Dates** — a home page section with the Pre-launch and Grand Launch dates, live day countdowns, a WhatsApp reminder button and an embedded map of the pre-launch venue. It hides itself once the Grand Launch has passed.
+- **Save the Dates** — a home page section with the Grand Launch date, a live day countdown, a WhatsApp reminder button and a link to the full programme. It hides itself once the Grand Launch has passed.
 - **Home page sections** — About, Experiences, Who We Serve, Positioning, Events and the latest blog posts.
 - **Blog ("The Soulful Journal")** — statically generated articles, each with its own SEO metadata.
 - **Events calendar** — event cards with date, time, venue and a "Reserve a spot" button that opens WhatsApp. A single switch toggles between this calendar and a "Coming soon" preview.
@@ -142,7 +142,9 @@ Content is separated from layout, so most updates don't require touching any com
 | `problemSolutionPromise` | Problem / Solution / Promise cards |
 | `experiences` | Experience cards (`image`) and hero orbit photos (`orbitImage`) |
 | `audiencePoints` | "Who We Serve" list |
-| `launchDates` | Pre-launch and Grand Launch dates, notes and the pre-launch venue (name, map link, embed) |
+| `launchVenue` | Grand Launch venue name, Google Maps link and map embed URL |
+| `launchDates` | Grand Launch date and note shown in Save the Date |
+| `eventPasses` | Day packages and prices (₹999 Saturday, ₹699 Sunday yoga) shown on each event on /events (not on the home page) |
 | `eventsLive` / `events` | Events switch and the event calendar |
 | `testimonials` | Member reviews (sample text; section currently hidden) |
 | `contact` / `siteUrl` | Email, phone (+91 80507 66965), WhatsApp number, address, map link and production domain |
@@ -163,16 +165,17 @@ The calendar is switched on. To go back to the "Coming soon" preview:
 export const eventsLive = true; // false → "Coming soon" preview with no dates or booking
 ```
 
-Each entry in `events` has a date, title, tagline, category, image and details. Two fields are optional:
+Each entry in `events` has a date, title, tagline, category, image and details. Some fields are optional:
 
 - `start` / `end` — 24-hour times such as `"18:30"`. Without them the card shows `timeNote` (e.g. `"Morning"`) or "Timing to be announced".
 - `venue` — a name and Google Maps link. Without it the café address is shown.
+- `bring` — a "What to bring" list. Leave it out when there's nothing to bring.
 
 Keep events in date order: the home page shows the first four and `/events` shows them all.
 
 ### Launch dates
 
-Edit `launchDates` in `src/lib/content.ts` to change the dates, notes or the pre-launch venue shown in the Save the Dates section.
+Edit `launchDates` in `src/lib/content.ts` to change the date or note shown in the Save the Date section. Add another entry to show a second date beside it.
 
 ## SEO
 
@@ -198,7 +201,6 @@ Run `npm run build` locally before opening a pull request to catch errors early.
 
 - [x] Switch on the events calendar
 - [x] Upgrade to the latest Next.js 16.x release
-- [ ] Add exact timings for the pre-launch events
 - [ ] Replace stock photos with real photos from the space and events
 - [ ] Publish real member testimonials (the section is ready but hidden)
 - [ ] Add security headers in `next.config.ts`
