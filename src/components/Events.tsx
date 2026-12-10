@@ -18,7 +18,7 @@ export default function Events() {
             <h2 className="mt-3 font-serif font-semibold text-3xl lg:text-5xl text-ink">Join, Learn, Connect</h2>
             <p className="mt-3 text-base text-muted">
               {eventsLive
-                ? <>Grand Launch, Saturday 5 December from 5:30 PM — plus yoga with a healthy breakfast on Sunday morning.</>
+                ? <>Christmas Celebrations: Saturday 19 December from 5:30 PM — plus Zumba and a healthy breakfast on Sunday morning.</>
                 : <>Our first gatherings are on the way. Here&apos;s a taste of what we&apos;re planning.</>}
             </p>
           </div>

@@ -34,20 +34,19 @@ The official website of Project Soulfulness — a garden café and social-wellne
 
 ## About
 
-Project Soulfulness is a non-clinical social-wellness space — part coffee shop, part community sanctuary — where young people can unwind, connect and find balance. This repository contains its marketing website: a fast, mostly static Next.js site that introduces the space, its experiences and events, promotes the launch, and publishes a blog.
+Project Soulfulness is a non-clinical social-wellness space — part coffee shop, part community sanctuary — where young people can unwind, connect and find balance. This repository contains its marketing website: a fast, mostly static Next.js site that introduces the space, its experiences and events, and publishes a blog.
 
-**Grand Launch:** Saturday **5 December 2026** from 5:30 PM, with yoga and a healthy breakfast on Sunday 6 December.
+**Upcoming events — Christmas Celebrations:** Saturday **19 December 2026** from 5:30 PM (₹999 package), with a Zumba class and healthy breakfast on Sunday 20 December (₹699).
 
 **Experiences featured:** café & coffee raving · French bulldog companionship · travel cluster · jamming sessions · stand-up comedy · curated healthy menu · inspirational talks · weekend workshops.
 
 ## Features
 
 - **Animated hero** — a swipeable photo stack and an orbit of experience photos circling the logo.
-- **Save the Dates** — a home page section with the Grand Launch date, a live day countdown, a WhatsApp reminder button and a link to the full programme. It hides itself once the Grand Launch has passed.
 - **Home page sections** — About, Experiences, Who We Serve, Positioning, Events and the latest blog posts.
 - **Blog ("The Soulful Journal")** — statically generated articles, each with its own SEO metadata.
-- **Events calendar** — event cards with date, time, venue and a "Reserve a spot" button that opens WhatsApp. A single switch toggles between this calendar and a "Coming soon" preview.
-- **WhatsApp enquiries** — the contact form, Join, Remind me, Notify me and Reserve buttons all open a pre-filled WhatsApp chat (no backend required).
+- **Events calendar** — event cards with date, time, venue and a price, and a "Book the package" (or "Reserve a spot") button that opens WhatsApp. A single switch toggles between this calendar and a "Coming soon" preview.
+- **WhatsApp enquiries** — the contact form, Join, Notify me, Book and Reserve buttons all open a pre-filled WhatsApp chat (no backend required).
 - **Contact page** — contact details, a Google Maps link and the message form.
 - **Brand touches** — an intro splash animation, flying butterflies, drifting leaves and a butterfly cursor.
 - **Responsive and accessible** — mobile-first layouts, keyboard-friendly controls, image alt text, and reduced-motion support for all animations.
@@ -142,9 +141,8 @@ Content is separated from layout, so most updates don't require touching any com
 | `problemSolutionPromise` | Problem / Solution / Promise cards |
 | `experiences` | Experience cards (`image`) and hero orbit photos (`orbitImage`) |
 | `audiencePoints` | "Who We Serve" list |
-| `launchVenue` | Grand Launch venue name, Google Maps link and map embed URL |
-| `launchDates` | Grand Launch date and note shown in Save the Date |
-| `eventPasses` | Day packages and prices (₹999 Saturday, ₹699 Sunday yoga) shown on each event on /events (not on the home page) |
+| `eventVenue` | Venue name and Google Maps link for the December events |
+| `eventPasses` | Day packages and prices (₹999 Saturday, ₹699 Sunday Zumba & breakfast) shown on each event on /events (not on the home page) |
 | `eventsLive` / `events` | Events switch and the event calendar |
 | `testimonials` | Member reviews (sample text; section currently hidden) |
 | `contact` / `siteUrl` | Email, phone (+91 80507 66965), WhatsApp number, address, map link and production domain |
@@ -172,10 +170,6 @@ Each entry in `events` has a date, title, tagline, category, image and details. 
 - `bring` — a "What to bring" list. Leave it out when there's nothing to bring.
 
 Keep events in date order: the home page shows the first four and `/events` shows them all.
-
-### Launch dates
-
-Edit `launchDates` in `src/lib/content.ts` to change the date or note shown in the Save the Date section. Add another entry to show a second date beside it.
 
 ## SEO
 
