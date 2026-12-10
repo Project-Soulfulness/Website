@@ -4,15 +4,15 @@ import Link from "next/link";
 import { ArrowRight, BellRing, CalendarDays, Clock, MapPin, Sparkles, Backpack, Heart, Ticket } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { contact, events, eventDateParts, eventsLive, eventTimeLabel, formatPrice, launchDates, passFor, siteUrl, whatsappLink, type EventItem } from "@/lib/content";
+import { contact, events, eventDateParts, eventsLive, eventTimeLabel, formatPrice, passFor, siteUrl, whatsappLink, type EventItem } from "@/lib/content";
 
 export const metadata: Metadata = eventsLive ? {
-  title:       "Grand Launch Events — 5 December 2026",
-  description: "Project Soulfulness Grand Launch, Saturday 5 December 2026 from 5:30 PM in Madhapur, Hyderabad: time with our Frenchies, talk to strangers, fun games, snacks, a laughter session and group singing — plus yoga with a healthy breakfast on Sunday 6 December.",
+  title:       "Christmas Celebrations — 19 & 20 December 2026",
+  description: "Christmas Celebrations at Project Soulfulness, Saturday 19 December 2026 from 5:30 PM: French bull time, talk with strangers, fun games, snacks, group singing and a laughter session — plus a Zumba class and healthy breakfast on Sunday 20 December.",
   alternates:  { canonical: "/events" },
   openGraph: {
-    title:       "Project Soulfulness Grand Launch · 5 Dec",
-    description: "Frenchies, talk to strangers, fun games, snacks, laughter and group singing — plus Sunday yoga with a healthy breakfast.",
+    title:       "Christmas Celebrations at Project Soulfulness · 19 & 20 Dec",
+    description: "French bull time, talk with strangers, fun games, snacks, group singing and laughter — plus Sunday Zumba and a healthy breakfast.",
     type:        "website",
     url:         "/events",
   },
@@ -63,17 +63,6 @@ function ComingSoon() {
           workshops and conversations that matter. Message us on WhatsApp and you&apos;ll be the first to know when
           the calendar opens.
         </p>
-        <ul className="mt-7 flex flex-wrap gap-3">
-          {launchDates.map((l, i) => {
-            const d = eventDateParts(l.date);
-            return (
-              <li key={l.label} className="inline-flex items-center gap-3 rounded-2xl border border-black/5 bg-paper px-4 py-2.5 shadow-md">
-                <CalendarDays size={18} className={i ? "text-magenta" : "text-forest"} />
-                <span className="text-sm"><span className="font-semibold text-ink">{l.label}</span> <span className="text-muted">· {Number(d.date)} {MONTH_NAMES[Number(l.date.slice(5, 7)) - 1]} {d.year}</span></span>
-              </li>
-            );
-          })}
-        </ul>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href={notifyHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-forest/25 transition hover:-translate-y-0.5 hover:brightness-95">
             <BellRing size={16} /> Notify me
@@ -235,11 +224,12 @@ export default function EventsPage() {
       <main className="bg-paper pt-40 lg:pt-52 pb-24">
         <div className="max-w-6xl mx-auto px-5 lg:px-10">
           <header className="hero-in max-w-2xl">
-            <span className="eyebrow">Upcoming Events</span>
+            <span className="eyebrow">Christmas Celebrations · Upcoming Events</span>
             <h1 className="mt-3 font-serif font-semibold text-4xl lg:text-6xl text-ink">Join, learn, connect</h1>
             <p className="mt-5 text-base lg:text-lg leading-relaxed text-muted">
-              Our Grand Launch on Saturday 5 December runs from 5:30 PM with Frenchies, games, laughter, snacks
-              and group singing — then yoga with a healthy breakfast on Sunday morning. Everyone is welcome — come
+              Christmas Celebrations — let&apos;s come together for fun, wellness and joy. Saturday 19 December runs
+              from 5:30 PM with Frenchies, games, snacks, group singing and laughter — then Zumba and a healthy
+              breakfast on Sunday morning. Everyone is welcome — come
               solo, bring a friend, and leave with a few more.
             </p>
           </header>

@@ -80,20 +80,11 @@ export const audiencePoints = [
   "Loneliness and companionship struggles",
 ];
 
-/* Where the Grand Launch happens. `embedUrl` feeds the map preview in the Save the Date section. */
-export const launchVenue = {
-  name:     "White Teak Coffee Roasters, Mysuru",
-  mapsUrl:  "https://maps.app.goo.gl/sMiPguLHTQFoZUzA6",
-  embedUrl: "https://www.google.com/maps?q=White+Teak+Coffee+Roasters,+Mysuru&ll=12.3282387,76.6285332&z=16&output=embed",
+/* Venue for the December events (shown on each event card on /events). */
+export const eventVenue = {
+  name:    "White Teak Coffee Roasters, Mysuru",
+  mapsUrl: "https://maps.app.goo.gl/sMiPguLHTQFoZUzA6",
 };
-
-/* Launch milestone, shown in the "Save the Date" section on the home page and on /events. */
-export const launchDates: { label: string; date: string; note: string; venue?: typeof launchVenue }[] = [
-  {
-    label: "Grand Launch", date: "2026-12-05", venue: launchVenue,
-    note: "An evening of Frenchies, games, laughter and music from 5:30 PM — then yoga with a healthy breakfast on Sunday morning.",
-  },
-];
 
 /* While this is false the home page and /events show a "Coming soon" preview of the kinds of
    events planned (no dates, times or booking). True shows the real calendar below. */
@@ -120,26 +111,26 @@ export type EventItem = {
   goodFor:    string;
 };
 
-/* Grand Launch programme — Saturday 5 December, plus Sunday-morning yoga on 6 December. */
+/* Christmas Celebrations — Saturday 19 December evening, plus Sunday-morning Zumba and breakfast on 20 December. */
 export const events: EventItem[] = [
   {
-    slug: "time-with-frenchie", date: "2026-12-05", start: "17:30", end: "18:00", venue: launchVenue,
-    title: "Time with Frenchie", tagline: "Snuggles, sips and smiles.", category: "Companionship",
+    slug: "french-bull-time", date: "2026-12-19", start: "17:30", end: "20:30", venue: eventVenue,
+    title: "French Bull Time", tagline: "Snuggles, sips and smiles.", category: "Companionship",
     image: "/images/exp-bulldog.jpg",
-    about: "Kick off the Grand Launch with our French bulldogs. Say hello, settle in with a coffee and let the pups do what they do best.",
+    about: "Kick off the evening with our French bulldogs. Say hello, settle in with a coffee and let the pups do what they do best.",
     highlights: ["Enjoy the company of our furry friends", "Feel the joy & reduce stress", "Make new memories"],
     goodFor: "Animal lovers, and anyone who could use some unconditional affection",
   },
   {
-    slug: "talk-to-strangers", date: "2026-12-05", start: "18:00", end: "18:30", venue: launchVenue,
-    title: "Talk to Strangers", tagline: "Real people, real conversations.", category: "Connection",
+    slug: "talk-with-strangers", date: "2026-12-19", start: "17:30", end: "20:30", venue: eventVenue,
+    title: "Talk with Strangers", tagline: "Real people, real conversations.", category: "Connection",
     image: "/images/event-circle.jpg",
     about: "A gentle, guided way to meet new people. Step out of your comfort zone, swap stories and leave with a few new friends.",
     highlights: ["Step out of your comfort zone and open up", "Build new connections", "Share ideas & stories"],
     goodFor: "Anyone new to the city or wanting deeper conversation",
   },
   {
-    slug: "fun-games", date: "2026-12-05", start: "18:30", end: "19:15", venue: launchVenue,
+    slug: "fun-games", date: "2026-12-19", start: "17:30", end: "20:30", venue: eventVenue,
     title: "Fun Games", tagline: "Games & giggles.", category: "Games",
     image: "/images/gallery-games.jpeg",
     about: "Easy, laugh-out-loud group games designed to break the ice. Come solo or bring your friends — you'll be on a team with new people in no time.",
@@ -148,7 +139,7 @@ export const events: EventItem[] = [
     goodFor: "Anyone who wants to make new friends quickly",
   },
   {
-    slug: "snacks-time", date: "2026-12-05", start: "19:15", end: "19:45", venue: launchVenue,
+    slug: "snacks-time", date: "2026-12-19", start: "17:30", end: "20:30", venue: eventVenue,
     title: "Snacks Time", tagline: "Share and munch together.", category: "Food",
     image: "/images/exp-meals.jpg",
     about: "Take a breather with healthy snacks from our curated menu and keep the conversations going.",
@@ -156,7 +147,16 @@ export const events: EventItem[] = [
     goodFor: "Everyone — come hungry",
   },
   {
-    slug: "laughter-session", date: "2026-12-05", start: "19:15", end: "19:45", venue: launchVenue,
+    slug: "group-singing", date: "2026-12-19", start: "17:30", end: "20:30", venue: eventVenue,
+    title: "Group Singing", tagline: "Sing together, stronger together.", category: "Music",
+    image: "/images/gallery-music.jpeg",
+    about: "Join a big, joyful sing-along. No experience needed — every voice is welcome.",
+    highlights: ["Sing together, stronger together", "Share your voice", "Feel the rhythm"],
+    bring: ["Your instrument, if you play one"],
+    goodFor: "Music lovers, singers and shower singers alike",
+  },
+  {
+    slug: "laughter-session", date: "2026-12-19", start: "17:30", end: "20:30", venue: eventVenue,
     title: "Laughter Session", tagline: "Laughter for a lighter you.", category: "Wellness",
     image: "/images/event-comedy.jpg",
     about: "A playful session built around one simple idea: laughing together makes everything lighter.",
@@ -164,30 +164,21 @@ export const events: EventItem[] = [
     goodFor: "Anyone who needs a good laugh",
   },
   {
-    slug: "group-singing", date: "2026-12-05", start: "19:45", end: "20:30", venue: launchVenue,
-    title: "Group Singing", tagline: "Sing together, stronger together.", category: "Music",
-    image: "/images/gallery-music.jpeg",
-    about: "Close the evening with a big sing-along. No experience needed — every voice is welcome.",
-    highlights: ["Sing together, stronger together", "Share your voice", "Feel the rhythm"],
-    bring: ["Your instrument, if you play one"],
-    goodFor: "Music lovers, singers and shower singers alike",
-  },
-  {
-    slug: "yoga-with-healthy-breakfast", date: "2026-12-06", start: "07:00", end: "09:00", venue: launchVenue,
-    title: "Yoga with Healthy Breakfast", tagline: "Stretch, breathe and fuel yourself.", category: "Wellness",
-    image: "/images/event-yoga.jpg",
-    about: "Start your Sunday with a calm, guided yoga session suited to all levels, followed by a healthy breakfast together.",
-    highlights: ["Guided yoga for all levels", "Breathing and relaxation practice", "Healthy breakfast after the session"],
-    bring: ["A yoga mat (or let us know and we'll arrange one)", "Comfortable clothes and a water bottle"],
-    goodFor: "Anyone wanting a peaceful, energising start to the day",
+    slug: "zumba-and-healthy-breakfast", date: "2026-12-20", start: "06:30", end: "09:00", venue: eventVenue,
+    title: "Zumba Class & Healthy Breakfast", tagline: "Dance, sweat and fuel yourself.", category: "Fitness",
+    image: "/images/event-zumba.jpg",
+    about: "Start your Sunday with a high-energy Zumba class for all levels — no dance experience needed — followed by a healthy breakfast together.",
+    highlights: ["Fun, upbeat Zumba for all levels", "Move, sweat and feel good", "Healthy breakfast after the class"],
+    bring: ["Comfortable clothes and sports shoes", "A water bottle"],
+    goodFor: "Anyone wanting a fun, energising start to the day",
   },
 ];
 
 /* Ticket packages, one per day: a pass covers every event on its date. Prices in rupees.
    Shown on each event card on /events only — not on the home page. */
 export const eventPasses: { date: string; name: string; price: number; includes: string }[] = [
-  { date: "2026-12-05", name: "Grand Launch Evening", price: 999, includes: "All six Saturday events in one package" },
-  { date: "2026-12-06", name: "Sunday Yoga & Breakfast", price: 699, includes: "Yoga session and healthy breakfast included" },
+  { date: "2026-12-19", name: "Christmas Saturday Evening", price: 999, includes: "All six Saturday events in one package" },
+  { date: "2026-12-20", name: "Sunday Zumba & Breakfast", price: 699, includes: "Zumba class and healthy breakfast included" },
 ];
 
 export function passFor(date: string) {
