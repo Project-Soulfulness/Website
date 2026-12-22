@@ -4,10 +4,43 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BellRing } from "lucide-react";
 import { useReveal } from "@/lib/useReveal";
-import { events, eventDateParts, eventsLive } from "@/lib/content";
+import { events, eventDateParts, eventsLive, eventsSurprise, surpriseDays, surpriseDatesText } from "@/lib/content";
+import SurpriseCard from "@/components/SurpriseCard";
 
 export default function Events() {
   const ref = useReveal<HTMLElement>();
+
+  if (eventsSurprise) {
+    return (
+      <section id="events" ref={ref} className="bg-paper scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-5 lg:px-10 py-16">
+          <div className="reveal flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <span className="eyebrow">New Year Weekend · Surprise Events</span>
+              <h2 className="mt-3 font-serif font-semibold text-3xl lg:text-5xl text-ink">New Year, new surprises&hellip;</h2>
+              <p className="mt-3 text-base text-muted">
+                Kick off the year with Project Soulfulness on {surpriseDatesText}. Save the dates — the events are a surprise, revealing soon.
+              </p>
+            </div>
+            <Link
+              href="/events"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-forest px-6 py-2.5 text-sm font-semibold text-forest transition hover:bg-forest hover:text-white"
+            >
+              View Events <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid sm:grid-cols-2 gap-6">
+            {surpriseDays.map((day, i) => (
+              <Link key={day.date} href="/events" className={`reveal delay-${i + 1} block transition hover:-translate-y-1`}>
+                <SurpriseCard {...day} />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="events" ref={ref} className="bg-paper scroll-mt-20">
