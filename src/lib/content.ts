@@ -90,6 +90,19 @@ export const eventVenue = {
    events planned (no dates, times or booking). True shows the real calendar below. */
 export const eventsLive = true;
 
+/* Surprise mode: the next dates are announced but the events stay hidden ("revealing soon").
+   While true, the home page and /events show one mystery card per date below, with a
+   "Notify me" WhatsApp button and no booking. To reveal: replace `events` (and `eventPasses`)
+   with the new line-up and set this to false. */
+export const eventsSurprise = true;
+
+export const surpriseDays: { date: string; label: string; image: string }[] = [
+  { date: "2027-01-02", label: "Saturday Surprise", image: "/images/gallery-games.jpeg" },
+  { date: "2027-01-03", label: "Sunday Surprise",   image: "/images/gallery-music.jpeg" },
+];
+
+export const surpriseDatesText = "Saturday 2 & Sunday 3 January 2027";
+
 /* The event calendar. Keep it in date and time order: the home page shows the first four, /events shows them all.
    `start`/`end` are optional 24h "HH:MM" times; without them the card shows `timeNote`
    (or "Timing to be announced"). `venue` is optional; without it the café address is shown.
@@ -111,7 +124,7 @@ export type EventItem = {
   goodFor:    string;
 };
 
-/* Christmas Celebrations — Saturday 19 December evening, plus Sunday-morning Zumba and breakfast on 20 December. */
+/* PAST (shown only when eventsSurprise is false) — Christmas Celebrations, Saturday 19 December evening, plus Sunday-morning Zumba and breakfast on 20 December. */
 export const events: EventItem[] = [
   {
     slug: "french-bull-time", date: "2026-12-19", start: "17:30", end: "20:30", venue: eventVenue,

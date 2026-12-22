@@ -4,9 +4,20 @@ import Link from "next/link";
 import { ArrowRight, BellRing, CalendarDays, Clock, MapPin, Sparkles, Backpack, Heart, Ticket } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { contact, events, eventDateParts, eventsLive, eventTimeLabel, formatPrice, passFor, siteUrl, whatsappLink, type EventItem } from "@/lib/content";
+import SurpriseCard, { surpriseFullDate } from "@/components/SurpriseCard";
+import { contact, events, eventDateParts, eventsLive, eventsSurprise, surpriseDays, surpriseDatesText, eventTimeLabel, formatPrice, passFor, siteUrl, whatsappLink, type EventItem } from "@/lib/content";
 
-export const metadata: Metadata = eventsLive ? {
+export const metadata: Metadata = eventsSurprise ? {
+  title:       "Surprise Events — 2 & 3 January 2027",
+  description: "Project Soulfulness is back on Saturday 2 and Sunday 3 January 2027. The events are a surprise — revealing soon. Get notified on WhatsApp.",
+  alternates:  { canonical: "/events" },
+  openGraph: {
+    title:       "Surprise events at Project Soulfulness · 2 & 3 Jan",
+    description: "Save the dates — the line-up is a surprise, revealing soon.",
+    type:        "website",
+    url:         "/events",
+  },
+} : eventsLive ? {
   title:       "Christmas Celebrations — 19 & 20 December 2026",
   description: "Christmas Celebrations at Project Soulfulness, Saturday 19 December 2026 from 5:30 PM: French bull time, talk with strangers, fun games, snacks, group singing and a laughter session — plus a Zumba class and healthy breakfast on Sunday 20 December.",
   alternates:  { canonical: "/events" },
@@ -172,7 +183,66 @@ function EventCard({ ev, first }: { ev: EventItem; first: boolean }) {
   );
 }
 
+const revealHref = whatsappLink(`Hi Project Soulfulness! Please tell me as soon as the surprise events for ${surpriseDatesText} are revealed.`);
+
+function Surprise() {
+  return (
+    <>
+      <header className="hero-in max-w-2xl">
+        <span className="eyebrow">New Year Weekend · Surprise Events</span>
+        <h1 className="mt-3 font-serif font-semibold text-4xl lg:text-6xl text-ink">Start the New Year with a surprise</h1>
+        <p className="mt-5 text-base lg:text-lg leading-relaxed text-muted">
+          Ring in the New Year with us on <span className="font-semibold text-ink">{surpriseDatesText}</span>. What&apos;s
+          happening? That&apos;s the fun part — the events are under wraps and revealing soon. Message us on
+          WhatsApp and you&apos;ll be the first to know.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href={revealHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-forest/25 transition hover:-translate-y-0.5 hover:brightness-95">
+            <BellRing size={16} /> Notify me when revealed
+          </a>
+          <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border-2 border-forest px-6 py-3 text-sm font-semibold text-forest transition hover:bg-forest hover:text-white">
+            Ask a question
+          </Link>
+        </div>
+      </header>
+
+      <section className="mt-14" aria-labelledby="surprise-heading">
+        <h2 id="surprise-heading" className="flex items-center gap-4 font-serif font-semibold text-2xl lg:text-3xl text-ink">
+          January 2027
+          <span className="h-px flex-1 bg-forest/20" aria-hidden="true" />
+        </h2>
+        <div className="mt-8 grid gap-7 sm:grid-cols-2">
+          {surpriseDays.map((day, i) => (
+            <div key={day.date}>
+              <SurpriseCard {...day} large preload={i === 0} />
+              <p className="mt-3 flex items-center gap-2 text-sm text-ink/80">
+                <CalendarDays size={16} className="text-forest" /> {surpriseFullDate(day.date)}
+                <span className="text-muted">· Timings &amp; venue revealing soon</span>
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
 export default function EventsPage() {
+  if (eventsSurprise) {
+    return (
+      <>
+        <Navbar />
+        <main className="bg-paper pt-40 lg:pt-52 pb-24">
+          <div className="max-w-6xl mx-auto px-5 lg:px-10">
+            <Surprise />
+            <IdeaCta />
+          </div>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
   if (!eventsLive) {
     return (
       <>
