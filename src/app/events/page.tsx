@@ -5,7 +5,7 @@ import { ArrowRight, BellRing, CalendarDays, Clock, MapPin, Sparkles, Backpack, 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SurpriseCard, { surpriseFullDate } from "@/components/SurpriseCard";
-import { contact, events, eventDateParts, eventsLive, eventsSurprise, surpriseDays, surpriseDatesText, eventTimeLabel, formatPrice, passFor, siteUrl, whatsappLink, type EventItem } from "@/lib/content";
+import { events, eventDateParts, eventsLive, eventsSurprise, surpriseDays, surpriseDatesText, eventTimeLabel, formatPrice, passFor, siteUrl, whatsappLink, type EventItem } from "@/lib/content";
 
 export const metadata: Metadata = eventsSurprise ? {
   title:       "Surprise Events — 2 & 3 January 2027",
@@ -18,12 +18,12 @@ export const metadata: Metadata = eventsSurprise ? {
     url:         "/events",
   },
 } : eventsLive ? {
-  title:       "Christmas Celebrations — 19 & 20 December 2026",
-  description: "Christmas Celebrations at Project Soulfulness, Saturday 19 December 2026 from 5:30 PM: French bull time, talk with strangers, fun games, snacks, group singing and a laughter session — plus a Zumba class and healthy breakfast on Sunday 20 December.",
+  title:       "New Year Weekend Events — 2 & 3 January 2027",
+  description: "New Year weekend with Project Soulfulness. Saturday 2 January 2027: Kindness Tree, Bucket List Wall, cake cutting, fun games, stand-up comedy and a jamming session. Sunday 3 January: bike riding.",
   alternates:  { canonical: "/events" },
   openGraph: {
-    title:       "Christmas Celebrations at Project Soulfulness · 19 & 20 Dec",
-    description: "French bull time, talk with strangers, fun games, snacks, group singing and laughter — plus Sunday Zumba and a healthy breakfast.",
+    title:       "New Year Weekend at Project Soulfulness · 2 & 3 Jan",
+    description: "Kindness Tree, Bucket List Wall, cake cutting, games, comedy and jamming on Saturday, then bike riding on Sunday.",
     type:        "website",
     url:         "/events",
   },
@@ -46,7 +46,7 @@ function PreviewCard({ ev, first }: { ev: EventItem; first: boolean }) {
   return (
     <article id={ev.slug} className="scroll-mt-32 flex flex-col overflow-hidden rounded-3xl border border-black/5 bg-paper shadow-lg target:ring-4 target:ring-forest/40">
       <div className="relative aspect-[16/10]">
-        <Image src={ev.image} alt={ev.title} fill preload={first} className="object-cover" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" />
+        <Image src={ev.image} alt={ev.title} fill style={{ objectPosition: ev.imagePosition }} preload={first} className="object-cover" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" />
         <span className="absolute left-4 top-4 rounded-full bg-paper/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-magenta shadow">Coming soon</span>
       </div>
       <div className="flex flex-1 flex-col p-6">
@@ -111,7 +111,7 @@ function EventCard({ ev, first }: { ev: EventItem; first: boolean }) {
   return (
     <article id={ev.slug} className="scroll-mt-32 grid overflow-hidden rounded-3xl border border-black/5 bg-paper shadow-lg target:ring-4 target:ring-forest/40 lg:grid-cols-[0.9fr_1.1fr]">
       <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-full">
-        <Image src={ev.image} alt={ev.title} fill preload={first} className="object-cover" sizes="(min-width:1024px) 45vw, 100vw" />
+        <Image src={ev.image} alt={ev.title} fill style={{ objectPosition: ev.imagePosition }} preload={first} className="object-cover" sizes="(min-width:1024px) 45vw, 100vw" />
         <time dateTime={ev.date} className="absolute left-5 top-5 flex flex-col items-center rounded-2xl bg-paper px-4 py-2 text-center leading-tight shadow-lg">
           <span className="text-xs font-semibold tracking-wider text-muted">{d.day}</span>
           <span className="text-3xl font-bold text-ink">{d.date}</span>
@@ -136,7 +136,7 @@ function EventCard({ ev, first }: { ev: EventItem; first: boolean }) {
             <MapPin size={16} className="flex-shrink-0 text-forest" />
             {ev.venue
               ? <a href={ev.venue.mapsUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-forest underline-offset-2 hover:underline">{ev.venue.name}</a>
-              : contact.address}
+              : "Venue to be announced"}
           </li>
           {pass && (
             <li className="flex items-center gap-2">
@@ -277,9 +277,7 @@ export default function EventsPage() {
       eventAttendanceMode:   "https://schema.org/OfflineEventAttendanceMode",
       image:                 `${siteUrl}${ev.image}`,
       url:                   `${siteUrl}/events#${ev.slug}`,
-      location:              ev.venue
-        ? { "@type": "Place", name: ev.venue.name, hasMap: ev.venue.mapsUrl }
-        : { "@type": "Place", name: "Project Soulfulness", address: contact.address },
+      ...(ev.venue && { location: { "@type": "Place", name: ev.venue.name, hasMap: ev.venue.mapsUrl } }),
       organizer:             { "@type": "Organization", name: "Project Soulfulness", url: siteUrl },
       ...(passFor(ev.date) && {
         offers: { "@type": "Offer", price: passFor(ev.date)!.price, priceCurrency: "INR", availability: "https://schema.org/InStock", url: `${siteUrl}/events#${ev.slug}` },
@@ -294,12 +292,12 @@ export default function EventsPage() {
       <main className="bg-paper pt-40 lg:pt-52 pb-24">
         <div className="max-w-6xl mx-auto px-5 lg:px-10">
           <header className="hero-in max-w-2xl">
-            <span className="eyebrow">Christmas Celebrations · Upcoming Events</span>
+            <span className="eyebrow">New Year Weekend · Upcoming Events</span>
             <h1 className="mt-3 font-serif font-semibold text-4xl lg:text-6xl text-ink">Join, learn, connect</h1>
             <p className="mt-5 text-base lg:text-lg leading-relaxed text-muted">
-              Christmas Celebrations — let&apos;s come together for fun, wellness and joy. Saturday 19 December runs
-              from 5:30 PM with Frenchies, games, snacks, group singing and laughter — then Zumba and a healthy
-              breakfast on Sunday morning. Everyone is welcome — come
+              Start the New Year with good people. Saturday 2 January, from 5:30 PM, brings a Kindness Tree, a Bucket List Wall,
+              cake cutting, fun games, stand-up comedy and a jamming session. On Sunday 3 January at 6:30 AM, we go
+              bike riding. Everyone is welcome — come
               solo, bring a friend, and leave with a few more.
             </p>
           </header>

@@ -36,7 +36,7 @@ The official website of Project Soulfulness — a garden café and social-wellne
 
 Project Soulfulness is a non-clinical social-wellness space — part coffee shop, part community sanctuary — where young people can unwind, connect and find balance. This repository contains its marketing website: a fast, mostly static Next.js site that introduces the space, its experiences and events, and publishes a blog.
 
-**Upcoming events — Christmas Celebrations:** Saturday **19 December 2026** from 5:30 PM (₹999 package), with a Zumba class and healthy breakfast on Sunday 20 December (₹699).
+**Upcoming events — New Year weekend:** Saturday **2 January 2027** from 5:30 PM, ₹999 package (Kindness Tree, Bucket List Wall, cake cutting, fun games, stand-up comedy, jamming session) and bike riding on Sunday 3 January from 6:30 AM (₹699).
 
 **Experiences featured:** café & coffee raving · French bulldog companionship · travel cluster · jamming sessions · stand-up comedy · curated healthy menu · inspirational talks · weekend workshops.
 
@@ -125,6 +125,7 @@ Website/
 | `/blog` | Blog listing |
 | `/blog/[slug]` | Blog article (statically generated) |
 | `/events` | Events calendar (or a "Coming soon" preview when switched off) |
+| `/gallery` | Photos and videos from past events (data in `src/lib/gallery.ts`, files in `public/gallery/`) |
 | `/contact` | Contact details and message form |
 
 ## Managing content
@@ -136,13 +137,13 @@ Content is separated from layout, so most updates don't require touching any com
 | Export | Controls |
 |---|---|
 | `navLinks` | Navbar and footer links |
-| `heroGallery` | Hero photo stack images and captions |
+| `heroGallery` | Hero photo stack images and captions (followed by a "More photos" card linking to /gallery) |
 | `heroPillars` | The four highlights in the About section |
 | `problemSolutionPromise` | Problem / Solution / Promise cards |
 | `experiences` | Experience cards (`image`) and hero orbit photos (`orbitImage`) |
 | `audiencePoints` | "Who We Serve" list |
-| `eventVenue` | Venue name and Google Maps link for the December events |
-| `eventPasses` | Day packages and prices (₹999 Saturday, ₹699 Sunday Zumba & breakfast) shown on each event on /events (not on the home page) |
+| `eventVenue` | Venue name and Google Maps link for the weekend events |
+| `eventPasses` | Day packages and prices shown on each event on /events (not on the home page) |
 | `eventsLive` / `events` | Events switch and the event calendar |
 | `testimonials` | Member reviews (sample text; section currently hidden) |
 | `contact` / `siteUrl` | Email, phone (+91 80507 66965), WhatsApp number, address, map link and production domain |

@@ -51,7 +51,7 @@ export default function Events() {
             <h2 className="mt-3 font-serif font-semibold text-3xl lg:text-5xl text-ink">Join, Learn, Connect</h2>
             <p className="mt-3 text-base text-muted">
               {eventsLive
-                ? <>Christmas Celebrations: Saturday 19 December from 5:30 PM — plus Zumba and a healthy breakfast on Sunday morning.</>
+                ? <>New Year weekend: games, comedy, music and more on Saturday 2 January from 5:30 PM — then bike riding on Sunday morning.</>
                 : <>Our first gatherings are on the way. Here&apos;s a taste of what we&apos;re planning.</>}
             </p>
           </div>
@@ -79,7 +79,7 @@ export default function Events() {
               <Link key={ev.slug} href={`/events#${ev.slug}`} className={`reveal delay-${i + 1} group block overflow-hidden rounded-3xl bg-paper shadow-[0_8px_30px_rgba(0,187,101,0.12)] border border-black/5 transition hover:-translate-y-1`}>
                 <article>
                   <div className="relative aspect-[16/10] overflow-hidden">
-                    <Image src={ev.image} alt={ev.title} fill className="object-cover transition duration-700 group-hover:scale-105" sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" />
+                    <Image src={ev.image} alt={ev.title} fill style={{ objectPosition: ev.imagePosition }} className="object-cover transition duration-700 group-hover:scale-105" sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" />
                     {eventsLive ? (
                       <time dateTime={ev.date} className="absolute left-4 top-4 flex flex-col items-center rounded-xl bg-paper px-3 py-1.5 text-center leading-tight shadow">
                         <span className="text-[10px] font-semibold tracking-wider text-muted">{d.day}</span>
