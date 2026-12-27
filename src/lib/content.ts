@@ -190,7 +190,7 @@ export const events: EventItem[] = [
    Shown on each event card on /events only — not on the home page. */
 export const eventPasses: { date: string; name: string; price: number; includes: string }[] = [
   { date: "2027-01-02", name: "New Year Saturday Evening", price: 999, includes: "All six Saturday events in one package" },
-  { date: "2027-01-03", name: "Sunday Bike Riding", price: 699, includes: "Sunday morning group bike ride" },
+  { date: "2027-01-03", name: "Sunday Bike Riding", price: 499, includes: "Sunday morning group bike ride" },
 ];
 
 export function passFor(date: string) {

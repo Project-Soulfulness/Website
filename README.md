@@ -36,7 +36,7 @@ The official website of Project Soulfulness — a garden café and social-wellne
 
 Project Soulfulness is a non-clinical social-wellness space — part coffee shop, part community sanctuary — where young people can unwind, connect and find balance. This repository contains its marketing website: a fast, mostly static Next.js site that introduces the space, its experiences and events, and publishes a blog.
 
-**Upcoming events — New Year weekend:** Saturday **2 January 2027** from 5:30 PM, ₹999 package (Kindness Tree, Bucket List Wall, cake cutting, fun games, stand-up comedy, jamming session) and bike riding on Sunday 3 January from 6:30 AM (₹699).
+**Upcoming events — New Year weekend:** Saturday **2 January 2027** from 5:30 PM, ₹999 package (Kindness Tree, Bucket List Wall, cake cutting, fun games, stand-up comedy, jamming session) and bike riding on Sunday 3 January from 6:30 AM (₹499).
 
 **Experiences featured:** café & coffee raving · French bulldog companionship · travel cluster · jamming sessions · stand-up comedy · curated healthy menu · inspirational talks · weekend workshops.
 
